@@ -269,7 +269,6 @@ let currentUser = null;
 let savedChoices = new Set();
 let authMode = "register";
 let pendingSaveId = null;
-let vocationalDialogTimer;
 
 const knownStudyIds = new Set(studies.map((study) => study.id));
 const HIPO_DATA_URL =
@@ -604,11 +603,10 @@ document.querySelectorAll("[data-open-path]").forEach((link) => {
     const target = document.getElementById(link.dataset.openPath);
     if (target instanceof HTMLDetailsElement) target.open = true;
     if (link.dataset.openPath === "path-vocational") {
-      if (vocationalDialogTimer) window.clearTimeout(vocationalDialogTimer);
-      if (!vocationalDialog.open) vocationalDialog.showModal();
-      vocationalDialogTimer = window.setTimeout(() => {
-        if (vocationalDialog.open) vocationalDialog.close();
-      }, 3000);
+      if (!vocationalDialog.open) {
+        vocationalDialog.showModal();
+        vocationalDialogClose.focus();
+      }
     }
   });
 });
@@ -624,16 +622,12 @@ studyDialog.addEventListener("click", (event) => {
 });
 
 function closeVocationalDialog() {
-  if (vocationalDialogTimer) window.clearTimeout(vocationalDialogTimer);
   if (vocationalDialog.open) vocationalDialog.close();
 }
 
 vocationalDialogClose.addEventListener("click", closeVocationalDialog);
 vocationalDialog.addEventListener("click", (event) => {
   if (event.target === vocationalDialog) closeVocationalDialog();
-});
-vocationalDialog.addEventListener("close", () => {
-  if (vocationalDialogTimer) window.clearTimeout(vocationalDialogTimer);
 });
 
 document.querySelector("#auth-close").addEventListener("click", () => authDialog.close());
