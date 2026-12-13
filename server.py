@@ -225,7 +225,6 @@ class AppHandler(SimpleHTTPRequestHandler):
             "/styles.css": "styles.css",
             "/supabase-config.js": "supabase-config.js",
             "/app.js": "app.js",
-            "/node_modules/bootstrap/dist/css/bootstrap.min.css": "node_modules/bootstrap/dist/css/bootstrap.min.css",
         }
         relative_path = public_files.get(urlsplit(path).path)
         if relative_path is None:

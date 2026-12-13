@@ -250,6 +250,7 @@ class WebsiteServerTests(unittest.TestCase):
             "/data/choices.sqlite3",
             "/render.yaml",
             "/requirements.txt",
+            "/node_modules/bootstrap/dist/css/bootstrap.min.css",
         ):
             request = Request(self.base_url + path)
             with self.assertRaises(HTTPError) as error:
@@ -257,7 +258,7 @@ class WebsiteServerTests(unittest.TestCase):
             with error.exception:
                 self.assertEqual(error.exception.code, 404)
 
-        with self.opener.open(self.base_url + "/node_modules/bootstrap/dist/css/bootstrap.min.css") as response:
+        with self.opener.open(self.base_url + "/styles.css") as response:
             self.assertEqual(response.status, 200)
             self.assertEqual(response.headers.get_content_type(), "text/css")
             self.assertGreater(len(response.read(500)), 0)
@@ -277,7 +278,7 @@ class WebsiteServerTests(unittest.TestCase):
         self.assertIn('href="styles.css?', page)
         self.assertIn('src="supabase-config.js?', page)
         self.assertIn("supabase-js@2/dist/umd/supabase.js", page)
-        self.assertIn("cdn.jsdelivr.net/npm/bootstrap", page)
+        self.assertNotIn("cdn.jsdelivr.net/npm/bootstrap", page)
 
 
 if __name__ == "__main__":

@@ -5,8 +5,5 @@
   "scripts": {
     "start": "python3 server.py",
     "test": "python3 -m unittest -v"
-  },
-  "dependencies": {
-    "bootstrap": "^6.0.0-alpha.2"
   }
 }

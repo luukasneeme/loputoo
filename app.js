@@ -374,7 +374,7 @@ function openStudy(studyId) {
     details.append(section);
   }
   const saveButton = document.createElement("button");
-  saveButton.className = "university-button dialog-save btn";
+  saveButton.className = "university-button dialog-save";
   saveButton.type = "button";
   saveButton.dataset.save = study.id;
   updateSaveButton(saveButton, study.id);
@@ -522,7 +522,7 @@ async function renderUniversityResults(universities) {
   universityResults.replaceChildren();
   for (const university of universities) {
     const card = document.createElement("article");
-    card.className = "university-card col";
+    card.className = "university-card";
     const location = [university.city, university.country].filter(Boolean).join(", ");
     card.append(
       createTextElement("h4", "", university.localName || university.name),
