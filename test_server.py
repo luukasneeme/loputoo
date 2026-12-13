@@ -87,6 +87,48 @@ class WebsiteServerTests(unittest.TestCase):
         )
         self.assertEqual(status, 200)
         self.assertEqual(response["user"]["email"], self.email)
+        self.assertTrue(response["token"])
+        self.token = response["token"]
+
+    def test_bearer_token_works_without_a_session_cookie(self):
+        self.create_account()
+        request = Request(
+            self.base_url + "/api/me",
+            headers={
+                "Authorization": f"Bearer {self.token}",
+                "Origin": "https://luukasneeme.github.io",
+            },
+        )
+
+        with build_opener().open(request, timeout=3) as response:
+            data = json.loads(response.read())
+            self.assertEqual(
+                response.headers.get("Access-Control-Allow-Origin"),
+                "https://luukasneeme.github.io",
+            )
+
+        self.assertEqual(data["user"]["email"], self.email)
+
+    def test_pages_origin_can_make_authenticated_api_requests(self):
+        self.create_account()
+        request = Request(
+            self.base_url + "/api/me",
+            headers={
+                "Origin": "https://luukasneeme.github.io",
+                "Access-Control-Request-Method": "POST",
+                "Access-Control-Request-Headers": "authorization,content-type",
+            },
+            method="OPTIONS",
+        )
+
+        with self.opener.open(request, timeout=3) as response:
+            self.assertEqual(response.status, 204)
+            self.assertEqual(
+                response.headers.get("Access-Control-Allow-Origin"),
+                "https://luukasneeme.github.io",
+            )
+            self.assertIn("Authorization", response.headers.get("Access-Control-Allow-Headers"))
+            self.assertIsNone(response.headers.get("Access-Control-Allow-Credentials"))
 
     def test_registration_login_and_saved_choices_persist(self):
         self.create_account()
@@ -201,7 +243,14 @@ class WebsiteServerTests(unittest.TestCase):
         self.assertIn("korrektne", response["error"])
 
     def test_only_site_assets_are_served(self):
-        for path in ("/.env", "/server.py", "/package-lock.json", "/data/choices.sqlite3"):
+        for path in (
+            "/.env",
+            "/server.py",
+            "/package-lock.json",
+            "/data/choices.sqlite3",
+            "/render.yaml",
+            "/requirements.txt",
+        ):
             request = Request(self.base_url + path)
             with self.assertRaises(HTTPError) as error:
                 self.opener.open(request, timeout=3)
@@ -213,6 +262,10 @@ class WebsiteServerTests(unittest.TestCase):
             self.assertEqual(response.headers.get_content_type(), "text/css")
             self.assertGreater(len(response.read(500)), 0)
 
+        with self.opener.open(self.base_url + "/api-config.js") as response:
+            self.assertEqual(response.status, 200)
+            self.assertEqual(response.headers.get_content_type(), "text/javascript")
+
     def test_homepage_leads_with_the_four_next_step_choices(self):
         with self.opener.open(self.base_url + "/") as response:
             page = response.read().decode("utf-8")
@@ -221,6 +274,9 @@ class WebsiteServerTests(unittest.TestCase):
         self.assertLess(choice_grid, university_section)
         for target in ("#valikud", "#path-vocational", "#path-gap-year", "#path-work"):
             self.assertIn(f'href="{target}"', page)
+        self.assertIn('href="styles.css?', page)
+        self.assertIn('src="api-config.js?', page)
+        self.assertIn("cdn.jsdelivr.net/npm/bootstrap", page)
 
 
 if __name__ == "__main__":

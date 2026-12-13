@@ -201,6 +201,10 @@ def valid_email(email):
 
 
 def session_token_from_request(handler):
+    authorization = handler.headers.get("Authorization", "")
+    if authorization.lower().startswith("bearer "):
+        return authorization[7:].strip() or None
+
     cookie = SimpleCookie()
     try:
         cookie.load(handler.headers.get("Cookie", ""))
@@ -219,6 +223,7 @@ class AppHandler(SimpleHTTPRequestHandler):
             "/": "index.html",
             "/index.html": "index.html",
             "/styles.css": "styles.css",
+            "/api-config.js": "api-config.js",
             "/app.js": "app.js",
             "/node_modules/bootstrap/dist/css/bootstrap.min.css": "node_modules/bootstrap/dist/css/bootstrap.min.css",
         }
@@ -230,7 +235,26 @@ class AppHandler(SimpleHTTPRequestHandler):
     def end_headers(self):
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Referrer-Policy", "strict-origin-when-cross-origin")
+        allowed_origins = {
+            origin.strip()
+            for origin in os.environ.get(
+                "ALLOWED_ORIGINS",
+                "https://luukasneeme.github.io",
+            ).split(",")
+            if origin.strip()
+        }
+        origin = self.headers.get("Origin")
+        if origin in allowed_origins:
+            self.send_header("Access-Control-Allow-Origin", origin)
+            self.send_header("Access-Control-Allow-Methods", "GET, POST, PUT, OPTIONS")
+            self.send_header("Access-Control-Allow-Headers", "Authorization, Content-Type")
+            self.send_header("Vary", "Origin")
         super().end_headers()
+
+    def do_OPTIONS(self):
+        self.send_response(204)
+        self.send_header("Content-Length", "0")
+        self.end_headers()
 
     def send_json(self, status, payload, headers=None):
         body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
@@ -382,7 +406,7 @@ class AppHandler(SimpleHTTPRequestHandler):
         token = self.create_session(user_id)
         self.send_json(
             200,
-            {"user": {"email": email}},
+            {"user": {"email": email}, "token": token},
             [self.set_session_cookie(token)],
         )
 

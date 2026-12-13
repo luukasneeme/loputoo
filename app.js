@@ -202,17 +202,22 @@ const universityMessage = document.querySelector("#university-message");
 const universityResults = document.querySelector("#university-results");
 const universityNote = document.querySelector("#university-note");
 
+const API_BASE_URL = (window.APP_CONFIG?.apiBaseUrl || "").replace(/\/+$/, "");
+const SESSION_TOKEN_KEY = "mis-jargmiseks-session-token";
+
 let currentUser = null;
 let savedChoices = new Set();
 let authMode = "register";
 let pendingSaveId = null;
 
 async function requestJson(path, options = {}) {
-  const response = await fetch(path, {
+  const sessionToken = localStorage.getItem(SESSION_TOKEN_KEY);
+  const response = await fetch(`${API_BASE_URL}${path}`, {
     credentials: "same-origin",
     ...options,
     headers: {
       "Content-Type": "application/json",
+      ...(sessionToken ? { Authorization: `Bearer ${sessionToken}` } : {}),
       ...options.headers,
     },
   });
@@ -480,6 +485,10 @@ authForm.addEventListener("submit", async (event) => {
         password: authPassword.value,
       }),
     });
+    if (typeof data.token !== "string" || !data.token) {
+      throw new Error("Server ei tagastanud sisselogimise tokenit. Proovi hiljem uuesti.");
+    }
+    localStorage.setItem(SESSION_TOKEN_KEY, data.token);
     currentUser = data.user;
     authPassword.value = "";
     authDialog.close();
@@ -506,6 +515,7 @@ logoutButton.addEventListener("click", async () => {
   logoutButton.disabled = true;
   try {
     await requestJson("/api/logout", { method: "POST", body: "{}" });
+    localStorage.removeItem(SESSION_TOKEN_KEY);
     currentUser = null;
     savedChoices = new Set();
     renderCards(document.querySelector(".filter-chip.is-active")?.dataset.filter || "all");
@@ -531,7 +541,7 @@ universitySearch.addEventListener("click", async () => {
   universitySearch.disabled = true;
   universityResults.replaceChildren();
   universityNote.hidden = true;
-  showUniversityMessage("Otsin sinu valikutele sobivaid Eesti ülikoole…");
+  showUniversityMessage("Otsin sinu valikutele sobivaid Eesti ja välismaa ülikoole…");
   try {
     const data = await requestJson("/api/universities");
     await renderUniversityResults(data.universities);
@@ -563,7 +573,10 @@ async function initialize() {
     const data = await requestJson("/api/me");
     currentUser = data.user;
     if (currentUser) await loadSavedChoices();
-    else renderSavedChoices();
+    else {
+      localStorage.removeItem(SESSION_TOKEN_KEY);
+      renderSavedChoices();
+    }
   } catch (error) {
     showUniversityMessage(error.message, true);
   }
