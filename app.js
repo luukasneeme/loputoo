@@ -181,6 +181,91 @@ const studies = [
   },
 ];
 
+const universityTargetsByChoice = {
+  informatics: [
+    ["Estonia", "University of Tartu", "Tartu Ülikool", "Uuri arvutiteaduse, tarkvaraarenduse ja informaatika õppekavasid."],
+    ["Estonia", "Tallinn University of Technology", "TalTech", "TalTechis on tehnoloogia, IT ja arvutisüsteemidega seotud õppesuunad."],
+    ["Finland", "Aalto University", "Aalto Ülikool", "Aalto tehnoloogia- ja arvutiteaduse õpe võib sinu huviga sobida."],
+    ["Netherlands", "Delft University of Technology", "Delfti Tehnikaülikool", "Delftis saad uurida arvutiteaduse ja tehnoloogia õppevõimalusi."],
+  ],
+  robotics: [
+    ["Estonia", "Tallinn University of Technology", "TalTech", "Uuri TalTechi robootika, mehhatroonika ja automaatikaga seotud õppekavasid."],
+    ["Estonia", "University of Tartu", "Tartu Ülikool", "Tartu Ülikoolis leidub tehnoloogia- ja arvutiteaduse suundi, mis toetavad robootikaõpinguid."],
+    ["Finland", "Aalto University", "Aalto Ülikool", "Aalto tehnoloogia- ja inseneeriaõpe võib robootikahuviga sobida."],
+    ["Netherlands", "University of Twente", "Twente Ülikool", "Twente tehnoloogia- ja inseneeriaõpe pakub robootikaga seotud võimalusi."],
+  ],
+  psychology: [
+    ["Estonia", "University of Tartu", "Tartu Ülikool", "Uuri psühholoogia ja käitumisteadustega seotud õppekavasid."],
+    ["Estonia", "Tallinn University", "Tallinna Ülikool", "Tallinna Ülikoolis saad uurida psühholoogia ja sotsiaalteaduste võimalusi."],
+    ["Finland", "University of Helsinki", "Helsingi Ülikool", "Helsingi Ülikool pakub psühholoogia ja käitumisteaduste õppevõimalusi."],
+    ["Netherlands", "Universiteit Leiden", "Leideni Ülikool", "Leidenis saad uurida psühholoogia ja ühiskonnateaduste õppekavasid."],
+  ],
+  design: [
+    ["Estonia", "Estonian Academy of Arts", "Eesti Kunstiakadeemia", "EKA kunsti-, disaini- ja ruumiloome õppesuunad haakuvad sinu valikuga."],
+    ["Finland", "Aalto University", "Aalto Ülikool", "Aalto disaini- ja kunstivaldkonna õpe võib sinu loovate huvidega sobida."],
+    ["United Kingdom", "University of the Arts London", "Londoni Kunstiülikool", "Uuri Londoni Kunstiülikooli kunsti- ja disainiõppe võimalusi."],
+  ],
+  medicine: [
+    ["Estonia", "University of Tartu", "Tartu Ülikool", "Tartu Ülikoolis saab õppida arstiteadust ja terviseteadusi."],
+    ["Sweden", "Uppsala University", "Uppsala Ülikool", "Uppsala Ülikoolis on meditsiini ja terviseteadustega seotud õppe- ja teadussuunad."],
+    ["Denmark", "University of Copenhagen", "Kopenhaageni Ülikool", "Uuri Kopenhaageni Ülikooli meditsiini- ja terviseteaduste võimalusi."],
+  ],
+  law: [
+    ["Estonia", "University of Tartu", "Tartu Ülikool", "Tartu Ülikoolis on õigusteaduse õppekavad."],
+    ["Finland", "University of Helsinki", "Helsingi Ülikool", "Helsingi Ülikooli õigusteaduse õpe võib sinu valikuga sobida."],
+    ["Netherlands", "Universiteit Leiden", "Leideni Ülikool", "Leidenis saad uurida õigusteaduse ja rahvusvahelise õiguse õppesuundi."],
+  ],
+  education: [
+    ["Estonia", "Tallinn University", "Tallinna Ülikool", "Tallinna Ülikoolis on õpetajakoolituse ja haridusteaduste õppesuunad."],
+    ["Estonia", "University of Tartu", "Tartu Ülikool", "Tartu Ülikool pakub õpetajakoolituse ja haridusteaduste võimalusi."],
+    ["Finland", "University of Jyväskylä", "Jyväskylä Ülikool", "Jyväskylä Ülikoolis saad uurida õpetajakoolituse ja hariduse õppekavasid."],
+  ],
+  environment: [
+    ["Estonia", "Estonian University of Life Sciences", "Eesti Maaülikool", "Eesti Maaülikoolis on keskkonna- ja loodusteadustega seotud õppesuunad."],
+    ["Estonia", "University of Tartu", "Tartu Ülikool", "Uuri Tartu Ülikooli keskkonna- ja loodusteaduste õppekavasid."],
+    ["Finland", "University of Helsinki", "Helsingi Ülikool", "Helsingi Ülikoolis leidub keskkonna- ja loodusteaduste õppesuundi."],
+    ["Netherlands", "Wageningen University", "Wageningeni Ülikool", "Wageningen keskendub muu hulgas keskkonna, looduse ja kestliku arenguga seotud õppele."],
+  ],
+  communication: [
+    ["Estonia", "University of Tartu", "Tartu Ülikool", "Tartu Ülikoolis saad uurida ajakirjanduse ja kommunikatsiooni õppekavasid."],
+    ["Estonia", "Tallinn University", "Tallinna Ülikool", "Tallinna Ülikoolis on meedia ja kommunikatsiooniga seotud õppesuunad."],
+    ["Netherlands", "University of Amsterdam", "Amsterdami Ülikool", "Amsterdami Ülikool pakub meedia- ja kommunikatsiooniteaduste õppesuundi."],
+    ["United Kingdom", "University of the Arts London", "Londoni Kunstiülikool", "Uuri meedia, kommunikatsiooni ja loovtööga seotud õppevõimalusi."],
+  ],
+  "data-science": [
+    ["Estonia", "University of Tartu", "Tartu Ülikool", "Tartu Ülikoolis saad uurida andmeteaduse ja arvutiteaduse õppekavasid."],
+    ["Estonia", "Tallinn University of Technology", "TalTech", "TalTechis leidub andmeanalüüsi ja IT-ga seotud õppesuunad."],
+    ["Finland", "Aalto University", "Aalto Ülikool", "Aalto tehnoloogia- ja andmeteaduse õpe võib sinu valikuga sobida."],
+    ["Netherlands", "Delft University of Technology", "Delfti Tehnikaülikool", "Delftis saad uurida andmeteaduse ja arvutiteaduse õppesuundi."],
+  ],
+  architecture: [
+    ["Estonia", "Estonian Academy of Arts", "Eesti Kunstiakadeemia", "EKA-s saab õppida arhitektuuri ja ruumiloomega seotud erialasid."],
+    ["Finland", "Aalto University", "Aalto Ülikool", "Aalto arhitektuuri- ja disainiõpe võib sinu huvidega sobida."],
+    ["Netherlands", "Delft University of Technology", "Delfti Tehnikaülikool", "Delftis saad uurida arhitektuuri ja ehitatud keskkonnaga seotud õppekavasid."],
+  ],
+  veterinary: [
+    ["Estonia", "Estonian University of Life Sciences", "Eesti Maaülikool", "Eesti Maaülikoolis saab õppida loomaarstiteadust."],
+    ["Finland", "University of Helsinki", "Helsingi Ülikool", "Helsingi Ülikoolis on veterinaarmeditsiini õppe- ja teadussuunad."],
+    ["Denmark", "University of Copenhagen", "Kopenhaageni Ülikool", "Uuri Kopenhaageni Ülikooli veterinaaria ja loomateaduste võimalusi."],
+  ],
+  "social-work": [
+    ["Estonia", "Tallinn University", "Tallinna Ülikool", "Tallinna Ülikoolis saad uurida sotsiaaltöö ja sotsiaalteaduste õppekavasid."],
+    ["Estonia", "University of Tartu", "Tartu Ülikool", "Tartu Ülikoolis on sotsiaalteaduste ja ühiskonna uurimise õppesuunad."],
+    ["Finland", "University of Jyväskylä", "Jyväskylä Ülikool", "Jyväskylä Ülikoolis saad uurida sotsiaalteaduste ja sotsiaaltööga seotud õpinguid."],
+  ],
+  tourism: [
+    ["Estonia", "University of Tartu", "Tartu Ülikooli Pärnu kolledž", "Pärnu kolledžis on turismi- ja teenusemajandusega seotud õppevõimalused."],
+    ["Netherlands", "NHTV Breda University of Professional Education", "Breda Rakenduskõrgkool", "Breda kõrgkool keskendub muu hulgas turismi- ja vabaajamajanduse õppele."],
+    ["United Kingdom", "University of Surrey", "Surrey Ülikool", "Uuri Surrey Ülikooli turismi- ja hotellimajanduse õppevõimalusi."],
+  ],
+  business: [
+    ["Estonia", "Tallinn University of Technology", "TalTech", "TalTechis on majanduse, ettevõtluse ja juhtimisega seotud õppesuunad."],
+    ["Estonia", "University of Tartu", "Tartu Ülikool", "Tartu Ülikoolis saad uurida majanduse ja ettevõtluse õppekavasid."],
+    ["Finland", "Aalto University", "Aalto Ülikool", "Aalto majanduse ja ettevõtluse õppesuunad võivad sinu valikuga sobida."],
+    ["Denmark", "Copenhagen Business School", "Kopenhaageni Ärikool", "Kopenhaageni Ärikool pakub äri- ja juhtimisvaldkonna õppevõimalusi."],
+  ],
+};
+
 const cardsContainer = document.querySelector("#study-cards");
 const filterButtons = document.querySelectorAll(".filter-chip");
 const studyDialog = document.querySelector("#study-dialog");
@@ -202,50 +287,31 @@ const universityMessage = document.querySelector("#university-message");
 const universityResults = document.querySelector("#university-results");
 const universityNote = document.querySelector("#university-note");
 
-const API_BASE_URL = (window.APP_CONFIG?.apiBaseUrl || "").replace(/\/+$/, "");
-const SESSION_TOKEN_KEY = "mis-jargmiseks-session-token";
+const supabaseUrl = window.APP_CONFIG?.supabaseUrl?.trim();
+const supabaseAnonKey = window.APP_CONFIG?.supabaseAnonKey?.trim();
+const supabaseClient =
+  supabaseUrl && supabaseAnonKey && window.supabase?.createClient
+    ? window.supabase.createClient(supabaseUrl, supabaseAnonKey)
+    : null;
 
 let currentUser = null;
 let savedChoices = new Set();
 let authMode = "register";
 let pendingSaveId = null;
 
-async function requestJson(path, options = {}) {
-  const sessionToken = localStorage.getItem(SESSION_TOKEN_KEY);
-  let response;
-  try {
-    response = await fetch(`${API_BASE_URL}${path}`, {
-      credentials: "same-origin",
-      ...options,
-      headers: {
-        "Content-Type": "application/json",
-        ...(sessionToken ? { Authorization: `Bearer ${sessionToken}` } : {}),
-        ...options.headers,
-      },
-    });
-  } catch (error) {
-    if (error instanceof TypeError) {
-      throw new Error(
-        "API-serveriga ei saa ühendust. Renderi backend pole käivitatud või API-aadress on vale.",
-      );
-    }
-    throw error;
+const knownStudyIds = new Set(studies.map((study) => study.id));
+const HIPO_DATA_URL =
+  "https://raw.githubusercontent.com/Hipo/university-domains-list/master/world_universities_and_domains.json";
+let hipoDataPromise;
+
+function requireSupabaseClient() {
+  if (!window.supabase?.createClient) {
+    throw new Error("Supabase'i ühendust ei saanud laadida. Kontrolli internetiühendust ja proovi uuesti.");
   }
-  let data;
-  try {
-    data = await response.json();
-  } catch {
-    if (response.status === 404) {
-      throw new Error(
-        "API-server vastas 404-ga. Käivita Renderi Blueprint või kontrolli api-config.js API-aadressi.",
-      );
-    }
-    throw new Error(`API-server tagastas arusaamatu vastuse (HTTP ${response.status}).`);
+  if (!supabaseClient) {
+    throw new Error("Supabase pole seadistatud. Lisa projekti URL ja Publishable/anon key faili supabase-config.js.");
   }
-  if (!response.ok) {
-    throw new Error(data.error || "Päring ebaõnnestus. Proovi uuesti.");
-  }
-  return data;
+  return supabaseClient;
 }
 
 function renderCards(filter = "all") {
@@ -356,18 +422,53 @@ function renderSavedChoices() {
   }
 }
 
+function applyCurrentUser(user) {
+  currentUser = user;
+  savedChoices = new Set();
+  renderCards(document.querySelector(".filter-chip.is-active")?.dataset.filter || "all");
+  renderSavedChoices();
+}
+
+async function loadSavedChoices() {
+  if (!currentUser) return;
+  const client = requireSupabaseClient();
+  const { data, error } = await client
+    .from("saved_choices")
+    .select("choice_id")
+    .eq("user_id", currentUser.id);
+  if (error) throw error;
+  savedChoices = new Set(
+    data.map((row) => row.choice_id).filter((choice) => knownStudyIds.has(choice)),
+  );
+  renderCards(document.querySelector(".filter-chip.is-active")?.dataset.filter || "all");
+  renderSavedChoices();
+}
+
 function showUniversityMessage(message, isError = false) {
   universityMessage.textContent = message;
   universityMessage.hidden = !message;
   universityMessage.classList.toggle("is-error", isError);
 }
 
-async function saveChoices() {
+async function saveChoices(previousChoices) {
   try {
-    await requestJson("/api/choices", {
-      method: "PUT",
-      body: JSON.stringify({ choices: [...savedChoices] }),
-    });
+    const client = requireSupabaseClient();
+    const added = [...savedChoices].filter((choice) => !previousChoices.has(choice));
+    const removed = [...previousChoices].filter((choice) => !savedChoices.has(choice));
+    if (added.length) {
+      const { error } = await client.from("saved_choices").insert(
+        added.map((choice_id) => ({ user_id: currentUser.id, choice_id })),
+      );
+      if (error) throw error;
+    }
+    if (removed.length) {
+      const { error } = await client
+        .from("saved_choices")
+        .delete()
+        .eq("user_id", currentUser.id)
+        .in("choice_id", removed);
+      if (error) throw error;
+    }
     renderSavedChoices();
     return true;
   } catch (error) {
@@ -389,7 +490,7 @@ async function toggleChoice(studyId) {
   else savedChoices.add(studyId);
   renderCards(document.querySelector(".filter-chip.is-active")?.dataset.filter || "all");
   renderSavedChoices();
-  if (!(await saveChoices())) {
+  if (!(await saveChoices(previous))) {
     savedChoices = previous;
     renderCards(document.querySelector(".filter-chip.is-active")?.dataset.filter || "all");
     renderSavedChoices();
@@ -451,6 +552,85 @@ async function renderUniversityResults(universities) {
   }
 }
 
+async function loadHipoUniversities() {
+  if (!hipoDataPromise) {
+    hipoDataPromise = fetch(HIPO_DATA_URL, { cache: "force-cache" })
+      .then(async (response) => {
+        if (!response.ok) {
+          throw new Error(`Ülikoolide andmeallikas vastas veaga (HTTP ${response.status}).`);
+        }
+        const data = await response.json();
+        if (!Array.isArray(data)) {
+          throw new Error("Ülikoolide andmeallikas tagastas vigase vastuse.");
+        }
+        return data;
+      })
+      .catch((error) => {
+        hipoDataPromise = undefined;
+        throw error;
+      });
+  }
+  return hipoDataPromise;
+}
+
+async function getUniversityRecommendations() {
+  const institutions = await loadHipoUniversities();
+  const institutionByName = new Map(
+    institutions
+      .filter(
+        (institution) =>
+          typeof institution?.name === "string" && typeof institution?.country === "string",
+      )
+      .map((institution) => [
+        `${institution.country}|${institution.name.trim().replace(/\s+/g, " ").toLowerCase()}`,
+        institution,
+      ]),
+  );
+  const recommendations = new Map();
+
+  for (const choiceId of savedChoices) {
+    const study = studies.find((item) => item.id === choiceId);
+    for (const [country, name, localName, reason] of universityTargetsByChoice[choiceId] || []) {
+      const key = `${country}|${name.trim().replace(/\s+/g, " ").toLowerCase()}`;
+      const recommendation = recommendations.get(key) || {
+        country,
+        name,
+        localName,
+        reasons: [],
+        matchedChoices: [],
+      };
+      if (!recommendation.reasons.includes(reason)) recommendation.reasons.push(reason);
+      if (study && !recommendation.matchedChoices.includes(study.title)) {
+        recommendation.matchedChoices.push(study.title);
+      }
+      recommendations.set(key, recommendation);
+    }
+  }
+
+  return [...recommendations.entries()]
+    .map(([key, recommendation]) => {
+      const institution = institutionByName.get(key);
+      if (!institution) return null;
+      const domain = Array.isArray(institution.domains)
+        ? institution.domains.find(
+            (value) =>
+              typeof value === "string" &&
+              /^[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?$/.test(value),
+          )
+        : null;
+      return {
+        name: institution.name,
+        localName: recommendation.localName,
+        city: "",
+        country: recommendation.country,
+        website: domain ? `https://${domain.toLowerCase()}` : "",
+        why: recommendation.reasons.join(" "),
+        matchedChoices: recommendation.matchedChoices,
+      };
+    })
+    .filter(Boolean);
+}
+
 filterButtons.forEach((button) => {
   button.addEventListener("click", () => {
     filterButtons.forEach((item) => {
@@ -489,34 +669,41 @@ authToggle.addEventListener("click", () => showAuthDialog(authMode === "register
 authForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   authError.hidden = true;
-  const endpoint = authMode === "register" ? "/api/register" : "/api/login";
   const submitButton = document.querySelector("#auth-submit");
   submitButton.disabled = true;
   try {
-    const data = await requestJson(endpoint, {
-      method: "POST",
-      body: JSON.stringify({
-        email: authEmail.value.trim(),
-        password: authPassword.value,
-      }),
-    });
-    if (typeof data.token !== "string" || !data.token) {
-      throw new Error("Server ei tagastanud sisselogimise tokenit. Proovi hiljem uuesti.");
+    const client = requireSupabaseClient();
+    const email = authEmail.value.trim();
+    const password = authPassword.value;
+    let data;
+    let error;
+    if (authMode === "register") {
+      ({ data, error } = await client.auth.signUp({
+        email,
+        password,
+        options: {
+          emailRedirectTo: `${window.location.origin}${window.location.pathname}`,
+        },
+      }));
+      if (!error && !data.session) {
+        authPassword.value = "";
+        authError.textContent = "Konto loodi. Kinnita see oma e-postile saadetud lingi kaudu, seejärel logi sisse.";
+        authError.hidden = false;
+        return;
+      }
+    } else {
+      ({ data, error } = await client.auth.signInWithPassword({ email, password }));
     }
-    localStorage.setItem(SESSION_TOKEN_KEY, data.token);
-    currentUser = data.user;
+    if (error) throw error;
+    if (!data.user) throw new Error("Supabase ei tagastanud kasutajakontot. Proovi uuesti.");
+    applyCurrentUser(data.user);
+    await loadSavedChoices();
     authPassword.value = "";
     authDialog.close();
-    await loadSavedChoices();
     if (pendingSaveId) {
       const idToSave = pendingSaveId;
       pendingSaveId = null;
-      if (!savedChoices.has(idToSave)) {
-        savedChoices.add(idToSave);
-        renderCards(document.querySelector(".filter-chip.is-active")?.dataset.filter || "all");
-        renderSavedChoices();
-        await saveChoices();
-      }
+      if (!savedChoices.has(idToSave)) await toggleChoice(idToSave);
     }
   } catch (error) {
     authError.textContent = error.message;
@@ -529,12 +716,10 @@ authForm.addEventListener("submit", async (event) => {
 logoutButton.addEventListener("click", async () => {
   logoutButton.disabled = true;
   try {
-    await requestJson("/api/logout", { method: "POST", body: "{}" });
-    localStorage.removeItem(SESSION_TOKEN_KEY);
-    currentUser = null;
-    savedChoices = new Set();
-    renderCards(document.querySelector(".filter-chip.is-active")?.dataset.filter || "all");
-    renderSavedChoices();
+    const client = requireSupabaseClient();
+    const { error } = await client.auth.signOut();
+    if (error) throw error;
+    applyCurrentUser(null);
     showUniversityMessage("");
     universityResults.replaceChildren();
     universityNote.hidden = true;
@@ -545,36 +730,30 @@ logoutButton.addEventListener("click", async () => {
   }
 });
 
-async function loadSavedChoices() {
-  const data = await requestJson("/api/choices");
-  savedChoices = new Set(data.choices);
-  renderCards(document.querySelector(".filter-chip.is-active")?.dataset.filter || "all");
-  renderSavedChoices();
-}
-
 universitySearch.addEventListener("click", async () => {
   universitySearch.disabled = true;
   universityResults.replaceChildren();
   universityNote.hidden = true;
   showUniversityMessage("Otsin sinu valikutele sobivaid Eesti ja välismaa ülikoole…");
   try {
-    const data = await requestJson("/api/universities");
-    await renderUniversityResults(data.universities);
-    universityNote.replaceChildren(createTextElement("span", "", data.note));
-    try {
-      const source = new URL(data.sourceUrl);
-      if (source.protocol === "https:" && source.hostname === "github.com") {
-        const link = createTextElement("a", "", "Hipo andmestik");
-        link.href = source.href;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        universityNote.append(document.createTextNode(" Allikas: "), link);
-      }
-    } catch {
-      // Ignore an invalid source URL from the API response.
-    }
+    const universities = await getUniversityRecommendations();
+    await renderUniversityResults(universities);
+    universityNote.replaceChildren(
+      createTextElement(
+        "span",
+        "",
+        "Koolide nimed, riigid ja veebidomeenid pärinevad Hipo avalikust andmestikust. Erialade sobivused on teemade järgi koostatud soovitused.",
+      ),
+    );
+    const source = createTextElement("a", "", "Hipo andmestik");
+    source.href = "https://github.com/Hipo/university-domains-list";
+    source.target = "_blank";
+    source.rel = "noopener noreferrer";
+    universityNote.append(document.createTextNode(" Allikas: "), source);
     universityNote.hidden = false;
-    showUniversityMessage(data.universities.length ? "" : "API ei leidnud nendele valikutele vastavaid ülikoole.");
+    showUniversityMessage(
+      universities.length ? "" : "API ei leidnud nendele valikutele vastavaid ülikoole.",
+    );
   } catch (error) {
     showUniversityMessage(error.message, true);
   } finally {
@@ -584,14 +763,15 @@ universitySearch.addEventListener("click", async () => {
 
 async function initialize() {
   renderCards();
+  if (!supabaseClient) {
+    renderSavedChoices();
+    return;
+  }
   try {
-    const data = await requestJson("/api/me");
-    currentUser = data.user;
+    const { data, error } = await supabaseClient.auth.getSession();
+    if (error) throw error;
+    applyCurrentUser(data.session?.user || null);
     if (currentUser) await loadSavedChoices();
-    else {
-      localStorage.removeItem(SESSION_TOKEN_KEY);
-      renderSavedChoices();
-    }
   } catch (error) {
     showUniversityMessage(error.message, true);
   }

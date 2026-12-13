@@ -262,7 +262,7 @@ class WebsiteServerTests(unittest.TestCase):
             self.assertEqual(response.headers.get_content_type(), "text/css")
             self.assertGreater(len(response.read(500)), 0)
 
-        with self.opener.open(self.base_url + "/api-config.js") as response:
+        with self.opener.open(self.base_url + "/supabase-config.js") as response:
             self.assertEqual(response.status, 200)
             self.assertEqual(response.headers.get_content_type(), "text/javascript")
 
@@ -275,7 +275,8 @@ class WebsiteServerTests(unittest.TestCase):
         for target in ("#valikud", "#path-vocational", "#path-gap-year", "#path-work"):
             self.assertIn(f'href="{target}"', page)
         self.assertIn('href="styles.css?', page)
-        self.assertIn('src="api-config.js?', page)
+        self.assertIn('src="supabase-config.js?', page)
+        self.assertIn("supabase-js@2/dist/umd/supabase.js", page)
         self.assertIn("cdn.jsdelivr.net/npm/bootstrap", page)
 
 

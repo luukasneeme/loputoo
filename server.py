@@ -223,7 +223,7 @@ class AppHandler(SimpleHTTPRequestHandler):
             "/": "index.html",
             "/index.html": "index.html",
             "/styles.css": "styles.css",
-            "/api-config.js": "api-config.js",
+            "/supabase-config.js": "supabase-config.js",
             "/app.js": "app.js",
             "/node_modules/bootstrap/dist/css/bootstrap.min.css": "node_modules/bootstrap/dist/css/bootstrap.min.css",
         }
