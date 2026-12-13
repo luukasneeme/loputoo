@@ -243,6 +243,7 @@ const studyDialogContent = studyDialog.querySelector(".dialog-content");
 const studyDialogClose = studyDialog.querySelector(".dialog-close");
 const vocationalDialog = document.querySelector("#vocational-dialog");
 const vocationalDialogClose = document.querySelector("#vocational-dialog-close");
+const vocationalSummary = document.querySelector("#path-vocational > summary");
 const authDialog = document.querySelector("#auth-dialog");
 const authForm = document.querySelector("#auth-form");
 const authEmail = document.querySelector("#auth-email");
@@ -269,6 +270,7 @@ let currentUser = null;
 let savedChoices = new Set();
 let authMode = "register";
 let pendingSaveId = null;
+let vocationalTrigger = null;
 
 const knownStudyIds = new Set(studies.map((study) => study.id));
 const HIPO_DATA_URL =
@@ -603,10 +605,7 @@ document.querySelectorAll("[data-open-path]").forEach((link) => {
     const target = document.getElementById(link.dataset.openPath);
     if (target instanceof HTMLDetailsElement) target.open = true;
     if (link.dataset.openPath === "path-vocational") {
-      if (!vocationalDialog.open) {
-        vocationalDialog.showModal();
-        vocationalDialogClose.focus();
-      }
+      openVocationalDialog(link);
     }
   });
 });
@@ -621,13 +620,40 @@ studyDialog.addEventListener("click", (event) => {
   if (event.target === studyDialog) studyDialog.close();
 });
 
-function closeVocationalDialog() {
-  if (vocationalDialog.open) vocationalDialog.close();
+function openVocationalDialog(trigger) {
+  vocationalTrigger = trigger;
+  vocationalDialog.hidden = false;
+  vocationalDialogClose.focus();
 }
 
+function closeVocationalDialog() {
+  vocationalDialog.hidden = true;
+  vocationalTrigger?.focus();
+  vocationalTrigger = null;
+}
+
+vocationalSummary.addEventListener("click", () => openVocationalDialog(vocationalSummary));
 vocationalDialogClose.addEventListener("click", closeVocationalDialog);
 vocationalDialog.addEventListener("click", (event) => {
   if (event.target === vocationalDialog) closeVocationalDialog();
+});
+document.addEventListener("keydown", (event) => {
+  if (vocationalDialog.hidden) return;
+  if (event.key === "Escape") {
+    event.preventDefault();
+    closeVocationalDialog();
+    return;
+  }
+  if (event.key !== "Tab") return;
+
+  const link = vocationalDialog.querySelector("a");
+  if (event.shiftKey && document.activeElement === vocationalDialogClose) {
+    event.preventDefault();
+    link.focus();
+  } else if (!event.shiftKey && document.activeElement === link) {
+    event.preventDefault();
+    vocationalDialogClose.focus();
+  }
 });
 
 document.querySelector("#auth-close").addEventListener("click", () => authDialog.close());
