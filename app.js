@@ -244,6 +244,9 @@ const studyDialogClose = studyDialog.querySelector(".dialog-close");
 const vocationalDialog = document.querySelector("#vocational-dialog");
 const vocationalDialogClose = document.querySelector("#vocational-dialog-close");
 const vocationalSummary = document.querySelector("#path-vocational > summary");
+const environmentVideoPopup = document.querySelector("#environment-video-popup");
+const environmentVideoClose = document.querySelector("#environment-video-close");
+const environmentVideoFrame = document.querySelector("#environment-video-frame");
 const authDialog = document.querySelector("#auth-dialog");
 const authForm = document.querySelector("#auth-form");
 const authEmail = document.querySelector("#auth-email");
@@ -271,6 +274,8 @@ let savedChoices = new Set();
 let authMode = "register";
 let pendingSaveId = null;
 let vocationalTrigger = null;
+let environmentVideoTrigger = null;
+let environmentVideoAfterClose = null;
 
 const knownStudyIds = new Set(studies.map((study) => study.id));
 const HIPO_DATA_URL =
@@ -307,7 +312,14 @@ function renderCards(filter = "all") {
     button.addEventListener("click", () => openStudy(button.dataset.study));
   });
   cardsContainer.querySelectorAll(".save-choice").forEach((button) => {
-    button.addEventListener("click", () => toggleChoice(button.dataset.save));
+    button.addEventListener("click", () => {
+      const studyId = button.dataset.save;
+      if (studyId === "environment") {
+        openEnvironmentVideo(button, () => toggleChoice(studyId));
+        return;
+      }
+      toggleChoice(studyId);
+    });
   });
 }
 
@@ -632,12 +644,58 @@ function closeVocationalDialog() {
   vocationalTrigger = null;
 }
 
+function openEnvironmentVideo(trigger, afterClose) {
+  const frame = document.createElement("iframe");
+  frame.src = "https://www.tiktok.com/player/v1/7502571060303334678?autoplay=1&muted=1";
+  frame.title = "TikToki video";
+  frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share";
+  frame.allowFullscreen = true;
+
+  environmentVideoTrigger = trigger;
+  environmentVideoAfterClose = afterClose;
+  environmentVideoFrame.replaceChildren(frame);
+  environmentVideoPopup.hidden = false;
+  environmentVideoClose.focus();
+}
+
+function closeEnvironmentVideo() {
+  if (environmentVideoPopup.hidden) return;
+  environmentVideoPopup.hidden = true;
+  environmentVideoFrame.replaceChildren();
+  const trigger = environmentVideoTrigger;
+  const afterClose = environmentVideoAfterClose;
+  environmentVideoTrigger = null;
+  environmentVideoAfterClose = null;
+  trigger?.focus();
+  afterClose?.();
+}
+
 vocationalSummary.addEventListener("click", () => openVocationalDialog(vocationalSummary));
 vocationalDialogClose.addEventListener("click", closeVocationalDialog);
 vocationalDialog.addEventListener("click", (event) => {
   if (event.target === vocationalDialog) closeVocationalDialog();
 });
+environmentVideoClose.addEventListener("click", closeEnvironmentVideo);
+environmentVideoPopup.addEventListener("click", (event) => {
+  if (event.target === environmentVideoPopup) closeEnvironmentVideo();
+});
 document.addEventListener("keydown", (event) => {
+  if (!environmentVideoPopup.hidden && event.key === "Escape") {
+    event.preventDefault();
+    closeEnvironmentVideo();
+    return;
+  }
+  if (!environmentVideoPopup.hidden && event.key === "Tab") {
+    const frame = environmentVideoFrame.querySelector("iframe");
+    if (event.shiftKey && document.activeElement === environmentVideoClose) {
+      event.preventDefault();
+      frame.focus();
+    } else if (!event.shiftKey && document.activeElement === frame) {
+      event.preventDefault();
+      environmentVideoClose.focus();
+    }
+    return;
+  }
   if (vocationalDialog.hidden) return;
   if (event.key === "Escape") {
     event.preventDefault();

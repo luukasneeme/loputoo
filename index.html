@@ -9,10 +9,10 @@
     />
     <title>Mis järgmiseks? — järgmine samm pärast gümnaasiumi</title>
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=20261213-10" />
+    <link rel="stylesheet" href="styles.css?v=20261213-11" />
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" defer></script>
     <script src="supabase-config.js?v=20261213-5" defer></script>
-    <script src="app.js?v=20261213-10" defer></script>
+    <script src="app.js?v=20261213-11" defer></script>
   </head>
   <body>
     <header class="topbar">
@@ -167,6 +167,13 @@
             height="498"
           />
         </a>
+      </div>
+    </div>
+
+    <div class="environment-video-popup" id="environment-video-popup" role="dialog" aria-modal="true" aria-label="Keskkonnateaduse video" hidden>
+      <div class="environment-video-content">
+        <button class="dialog-close" id="environment-video-close" type="button" aria-label="Sulge video">×</button>
+        <div id="environment-video-frame"></div>
       </div>
     </div>
   </body>

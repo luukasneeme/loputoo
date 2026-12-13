@@ -277,6 +277,7 @@ class WebsiteServerTests(unittest.TestCase):
             self.assertIn(f'href="{target}"', page)
         self.assertIn('data-open-path="path-vocational"', page)
         self.assertIn('id="vocational-dialog"', page)
+        self.assertIn('id="environment-video-popup"', page)
         self.assertIn("Mida teha pärast gümnaasiumit?", page)
         self.assertIn("Muud võimalused", page)
         self.assertNotIn('class="brand"', page)
