@@ -277,6 +277,7 @@ class WebsiteServerTests(unittest.TestCase):
             self.assertIn(f'href="{target}"', page)
         self.assertIn("Mida teha pärast gümnaasiumit?", page)
         self.assertIn("Muud võimalused", page)
+        self.assertNotIn('class="brand"', page)
         for unnecessary_text in ("TEEJUHT / 2026", "JÄRGMINE PEATÜKK", "EST. 2026"):
             self.assertNotIn(unnecessary_text, page)
         self.assertIn('href="styles.css?', page)
