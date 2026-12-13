@@ -212,20 +212,35 @@ let pendingSaveId = null;
 
 async function requestJson(path, options = {}) {
   const sessionToken = localStorage.getItem(SESSION_TOKEN_KEY);
-  const response = await fetch(`${API_BASE_URL}${path}`, {
-    credentials: "same-origin",
-    ...options,
-    headers: {
-      "Content-Type": "application/json",
-      ...(sessionToken ? { Authorization: `Bearer ${sessionToken}` } : {}),
-      ...options.headers,
-    },
-  });
+  let response;
+  try {
+    response = await fetch(`${API_BASE_URL}${path}`, {
+      credentials: "same-origin",
+      ...options,
+      headers: {
+        "Content-Type": "application/json",
+        ...(sessionToken ? { Authorization: `Bearer ${sessionToken}` } : {}),
+        ...options.headers,
+      },
+    });
+  } catch (error) {
+    if (error instanceof TypeError) {
+      throw new Error(
+        "API-serveriga ei saa ühendust. Renderi backend pole käivitatud või API-aadress on vale.",
+      );
+    }
+    throw error;
+  }
   let data;
   try {
     data = await response.json();
   } catch {
-    throw new Error("Serverist tuli arusaamatu vastus. Proovi leht serveri kaudu uuesti avada.");
+    if (response.status === 404) {
+      throw new Error(
+        "API-server vastas 404-ga. Käivita Renderi Blueprint või kontrolli api-config.js API-aadressi.",
+      );
+    }
+    throw new Error(`API-server tagastas arusaamatu vastuse (HTTP ${response.status}).`);
   }
   if (!response.ok) {
     throw new Error(data.error || "Päring ebaõnnestus. Proovi uuesti.");

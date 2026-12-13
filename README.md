@@ -25,6 +25,8 @@ Serveri saab Renderis käivitada repositooriumi `render.yaml` Blueprinti abil. B
 teenuse ja 1 GB püsiketta SQLite'i andmebaasile. Renderi serveri- ja kettatasu võib rakenduda;
 vaata hinda Renderi juhtpaneelilt enne teenuse loomise kinnitamist.
 
+[Käivita Blueprint Renderis](https://render.com/deploy?repo=https://github.com/luukasneeme/loputoo).
+
 Vaikimisi ootab kasutajaliides API aadressi `https://loputoo-api.onrender.com`, mis vastab
 Blueprinti teenuse nimele. Kui Render annab teise aadressi, uuenda `api-config.js` väärtust
 `apiBaseUrl` ja lükka muudatus GitHubi. CORS on piiratud GitHub Pagesi päritolule.
