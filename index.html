@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="et">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Leia endale sobiv järgmine samm pärast gümnaasiumi: tutvu erialade, õppimisvõimaluste ja teiste radadega."
+    />
+    <title>Mis järgmiseks? — järgmine samm pärast gümnaasiumi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/node_modules/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="styles.css?v=20261213-3" />
+    <script src="app.js?v=20261213-3" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Mis järgmiseks? Avaleht">
+        <span class="brand-mark" aria-hidden="true">→</span>
+        <span>MIS<br />JÄRGMISEKS?</span>
+      </a>
+      <nav class="main-nav" aria-label="Põhinavigatsioon">
+        <a href="#valikud">Võimalused</a>
+        <a href="#rajad">Ka muud rajad</a>
+      </nav>
+      <div class="account-actions">
+        <span id="account-status">Külastajana</span>
+        <button class="nav-cta btn" id="login-open" type="button">Logi sisse <span aria-hidden="true">↗</span></button>
+        <button class="nav-cta btn" id="logout-button" type="button" hidden>Logi välja</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <h1 id="hero-title">Mida teha pärast <span>gümnaasiumit</span></h1>
+        </div>
+        <nav class="choice-grid" aria-label="Vali järgmine samm">
+          <a class="choice-tile" href="#valikud">
+            <strong>Ülikool</strong><span class="choice-arrow" aria-hidden="true">↘</span>
+          </a>
+          <a class="choice-tile" href="#path-vocational" data-open-path="path-vocational">
+            <strong>Kutseõpe</strong><span class="choice-arrow" aria-hidden="true">↘</span>
+          </a>
+          <a class="choice-tile" href="#path-gap-year" data-open-path="path-gap-year">
+            <strong>Vaheaasta</strong><span class="choice-arrow" aria-hidden="true">↘</span>
+          </a>
+          <a class="choice-tile" href="#path-work" data-open-path="path-work">
+            <strong>Tööle minek</strong><span class="choice-arrow" aria-hidden="true">↘</span>
+          </a>
+        </nav>
+      </section>
+
+      <section class="options-section section-wrap" id="valikud">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">01 / ALUSTA OMA HUVIDEST</p>
+            <h2>Mis sind<br /><span>käivitab?</span></h2>
+          </div>
+          <p class="section-intro">
+            Vali teema, mis sind kõnetab, või sirvi kõike. Klõpsa erialal, et näha, mida seal
+            päriselt õpitakse ja kuhu see võib viia.
+          </p>
+        </div>
+
+        <div class="filter-row" role="group" aria-label="Filtreeri erialasid huvi järgi">
+          <button class="filter-chip btn is-active" data-filter="all" type="button" aria-pressed="true">Kõik suunad <span>15</span></button>
+          <button class="filter-chip btn" data-filter="tehnoloogia" type="button" aria-pressed="false">Tehnoloogia</button>
+          <button class="filter-chip btn" data-filter="inimesed" type="button" aria-pressed="false">Inimesed</button>
+          <button class="filter-chip btn" data-filter="loovus" type="button" aria-pressed="false">Loovus</button>
+          <button class="filter-chip btn" data-filter="ühiskond" type="button" aria-pressed="false">Ühiskond</button>
+          <button class="filter-chip btn" data-filter="programmeerimine" type="button" aria-pressed="false">Programmeerimine</button>
+          <button class="filter-chip btn" data-filter="inseneeria" type="button" aria-pressed="false">Inseneeria</button>
+          <button class="filter-chip btn" data-filter="psühholoogia" type="button" aria-pressed="false">Psühholoogia</button>
+          <button class="filter-chip btn" data-filter="disain" type="button" aria-pressed="false">Disain</button>
+          <button class="filter-chip btn" data-filter="tervishoid" type="button" aria-pressed="false">Tervishoid</button>
+          <button class="filter-chip btn" data-filter="ettevõtlus" type="button" aria-pressed="false">Ettevõtlus</button>
+          <button class="filter-chip btn" data-filter="õigus" type="button" aria-pressed="false">Õigus</button>
+          <button class="filter-chip btn" data-filter="haridus" type="button" aria-pressed="false">Haridus</button>
+          <button class="filter-chip btn" data-filter="keskkond" type="button" aria-pressed="false">Keskkond</button>
+          <button class="filter-chip btn" data-filter="kommunikatsioon" type="button" aria-pressed="false">Kommunikatsioon</button>
+          <button class="filter-chip btn" data-filter="andmeteadus" type="button" aria-pressed="false">Andmeteadus</button>
+          <button class="filter-chip btn" data-filter="arhitektuur" type="button" aria-pressed="false">Arhitektuur</button>
+          <button class="filter-chip btn" data-filter="veterinaaria" type="button" aria-pressed="false">Veterinaaria</button>
+          <button class="filter-chip btn" data-filter="sotsiaaltöö" type="button" aria-pressed="false">Sotsiaaltöö</button>
+          <button class="filter-chip btn" data-filter="turism" type="button" aria-pressed="false">Turism</button>
+        </div>
+
+        <div class="cards-grid row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3" id="study-cards" aria-live="polite"></div>
+        <p class="disclaimer">
+          Erialade ja õppeasutuste nimed on suuna leidmiseks — õppekavad ning vastuvõtutingimused
+          võivad muutuda. Kontrolli alati infot kooli kodulehelt.
+        </p>
+        <section class="saved-section" id="saved-section" aria-labelledby="saved-title" hidden>
+          <div class="saved-heading">
+            <div>
+              <p class="eyebrow">03 / SINU ISIKLIK NIMEKIRI</p>
+              <h3 id="saved-title">Salvestatud valikud<span>.</span></h3>
+            </div>
+            <button class="university-button btn" id="university-search" type="button" disabled>
+              Leia sobivaid ülikoole <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+          <div class="saved-list" id="saved-list"></div>
+          <p class="university-message" id="university-message" role="status" hidden></p>
+          <div class="university-results row row-cols-1 row-cols-sm-2 g-2" id="university-results"></div>
+          <p class="university-note" id="university-note" hidden></p>
+        </section>
+      </section>
+
+      <section class="other-paths" id="rajad">
+        <div class="other-paths-inner">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-number">02</span> ÜLIKOOL POLE AINUS VÕIMALUS</p>
+            <h2>Su plaan võib<br />olla <span>teistsugune.</span></h2>
+            <p class="other-intro">
+              Vaheaasta ei ole mahajäämine. Praktiline õpe ei ole varuvariant. Oluline on leida
+              järgmine samm, mis sobib just sinu elu ja tempoga.
+            </p>
+          </div>
+          <div class="path-list">
+            <details class="path-item" id="path-vocational">
+              <summary>
+                <div class="path-copy"><h3>Kutseõpe</h3></div>
+                <span class="path-arrow" aria-hidden="true">↗</span>
+              </summary>
+              <ol class="path-details">
+                <li><strong>Saad konkreetse ameti</strong> – õpid selgeks eriala, millega saad tulevikus tööle minna, näiteks IT, elektrik, mehhatroonik, kokk või raamatupidaja.</li>
+                <li><strong>Õppeaeg võib olla lühem</strong> – kuna sul on üldkeskharidus juba olemas, ei pea sa samu üldaineid uuesti läbima. Saad keskenduda rohkem eriala õppimisele.</li>
+                <li><strong>Rohkem praktilist õpet</strong> – kutsekoolis on tavaliselt rohkem praktilisi ülesandeid ja erialast praktikat, mitte ainult teooriat.</li>
+                <li><strong>Paremad võimalused tööturul</strong> – sul on nii gümnaasiumiharidus kui ka kutseoskused. See võib anda eelise võrreldes inimesega, kellel on ainult üldkeskharidus.</li>
+                <li><strong>Saad varem tööle minna</strong> – paljudel erialadel on võimalik juba õpingute ajal praktika kaudu töökogemust saada.</li>
+                <li><strong>Võimalus hiljem ülikooli minna</strong> – kutsekooli lõpetamine ei tähenda, et kõrgharidus jääb kättesaamatuks. Saad soovi korral jätkata õpinguid kõrgkoolis.</li>
+                <li><strong>Rohkem iseseisvust</strong> – saad omandada oskused, millega on võimalik ise raha teenida ja kiiremini iseseisvuda.</li>
+              </ol>
+            </details>
+            <details class="path-item" id="path-gap-year">
+              <summary>
+                <div class="path-copy"><h3>Vaheaasta</h3></div>
+                <span class="path-arrow" aria-hidden="true">↗</span>
+              </summary>
+              <ol class="path-details">
+                <li><strong>Aega enda leidmiseks</strong> – saad rahulikult mõelda, millist eriala või ametit soovid tulevikus õppida.</li>
+                <li><strong>Puhkus õppimisest</strong> – pärast 12 aastat koolis käimist saad võtta aja maha ja tegeleda muude huvidega.</li>
+                <li><strong>Reisimisvõimalus</strong> – saad avastada uusi riike ja kultuure ning näha maailma väljaspool tavapärast keskkonda.</li>
+                <li><strong>Iseseisvuse arendamine</strong> – õpid ise oma aega ja tegemisi korraldama ning vastutust võtma.</li>
+                <li><strong>Uute kogemuste saamine</strong> – saad proovida erinevaid tegevusi, osaleda vabatahtlikus töös või omandada uusi oskusi.</li>
+                <li><strong>Kindlam otsus tuleviku kohta</strong> – vaheaasta jooksul saad paremini aru, mida tegelikult õppida tahad, ning väldid kiirustades vale eriala valimist.</li>
+                <li><strong>Motivatsiooni taastamine</strong> – paus õppimisest võib aidata hiljem kooli või ülikooli suurema motivatsiooniga tagasi minna.</li>
+              </ol>
+            </details>
+            <details class="path-item" id="path-work">
+              <summary>
+                <div class="path-copy"><h3>Tööle minek</h3></div>
+                <span class="path-arrow" aria-hidden="true">↗</span>
+              </summary>
+              <ol class="path-details">
+                <li><strong>Raha teenimine</strong> – saad ise raha teenida ja koguda seda näiteks auto, elukoha, reisimise või tulevaste õpingute jaoks.</li>
+                <li><strong>Töökogemuse omandamine</strong> – saad teada, kuidas päris tööelu toimib, ning omandad kogemusi, mida saab tulevikus kasutada.</li>
+                <li><strong>Iseseisvuse arendamine</strong> – õpid ise hakkama saama, vastutama ja oma raha mõistlikult kasutama.</li>
+                <li><strong>Uute oskuste õppimine</strong> – areneb suhtlemisoskus, meeskonnatöö, probleemide lahendamine ja ajaplaneerimine.</li>
+                <li><strong>Tutvuste loomine</strong> – saad uusi kontakte ja tutvusi, millest võib tulevikus töö leidmisel kasu olla.</li>
+                <li><strong>Tööturul eelise saamine</strong> – varasem töökogemus võib anda eelise teiste noorte ees, kes alles alustavad tööeluga.</li>
+              </ol>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="closing-note">
+        <p class="eyebrow">POLE VAJA KÕIKE KOHE TEADA</p>
+        <p class="closing-line">Üks samm korraga<span>.</span></p>
+        <a href="#valikud" class="text-link">Vaata erialasid <span aria-hidden="true">↑</span></a>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="brand brand-footer" href="#"><span class="brand-mark" aria-hidden="true">→</span><span>MIS<br />JÄRGMISEKS?</span></a>
+      <p>Väike teejuht suurte valikute vahel.</p>
+      <span class="footer-year">EST. 2026</span>
+    </footer>
+
+    <dialog class="study-dialog" id="study-dialog" aria-labelledby="dialog-title">
+      <button class="dialog-close" type="button" aria-label="Sulge eriala info">×</button>
+      <div class="dialog-content"></div>
+    </dialog>
+
+    <dialog class="auth-dialog" id="auth-dialog" aria-labelledby="auth-title">
+      <button class="dialog-close" id="auth-close" type="button" aria-label="Sulge sisselogimine">×</button>
+      <div class="auth-content">
+        <p class="dialog-kicker" id="auth-kicker">SINU VALIKUD, SINU KONTOL</p>
+        <h2 class="dialog-title" id="auth-title">Jäta oma valikud meelde.</h2>
+        <p class="auth-intro" id="auth-intro">Loo konto, et saaksid oma erialavalikud siia salvestada.</p>
+        <form id="auth-form">
+          <label for="auth-email">E-post</label>
+          <input class="form-control" id="auth-email" name="email" type="email" autocomplete="email" required maxlength="254" />
+          <label for="auth-password">Parool</label>
+          <input class="form-control" id="auth-password" name="password" type="password" autocomplete="new-password" required minlength="10" maxlength="1024" />
+          <p class="auth-error" id="auth-error" role="alert" hidden></p>
+          <button class="university-button auth-submit" id="auth-submit" type="submit">Loo konto</button>
+        </form>
+        <button class="auth-toggle" id="auth-toggle" type="button">Sul on juba konto? Logi sisse</button>
+      </div>
+    </dialog>
+  </body>
+</html>
