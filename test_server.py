@@ -275,6 +275,10 @@ class WebsiteServerTests(unittest.TestCase):
         self.assertLess(choice_grid, university_section)
         for target in ("#valikud", "#path-vocational", "#path-gap-year", "#path-work"):
             self.assertIn(f'href="{target}"', page)
+        self.assertIn("Mida teha pärast gümnaasiumit?", page)
+        self.assertIn("Muud võimalused", page)
+        for unnecessary_text in ("TEEJUHT / 2026", "JÄRGMINE PEATÜKK", "EST. 2026"):
+            self.assertNotIn(unnecessary_text, page)
         self.assertIn('href="styles.css?', page)
         self.assertIn('src="supabase-config.js?', page)
         self.assertIn("supabase-js@2/dist/umd/supabase.js", page)

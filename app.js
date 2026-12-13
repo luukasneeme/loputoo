@@ -4,180 +4,150 @@ const studies = [
     title: "Informaatika",
     school: "Tartu Ülikool",
     category: "tehnoloogia",
-    symbol: "</>",
     description:
       "Informaatikas saad aru, kuidas arvutid ja tarkvara probleeme lahendavad. Õpid programmeerimise põhimõtteid, algoritme ja seda, kuidas ehitada toimivaid digitaalseid lahendusi.",
     why: "Sobib, kui sulle meeldib nuputada, süsteeme mõista ja ideid päriselt tööle panna. Sa ei pea juba enne õppima asumist proff olema — tähtis on huvi ja valmisolek katsetada.",
     future: "Võimalikud suunad on tarkvaraarendus, andmeteadus, küberturvalisus, tehisintellekt ja IT-analüüs.",
-    tags: ["tehnoloogia", "loovus", "programmeerimine"],
   },
   {
     id: "robotics",
     title: "Robootika ja mehhatroonika",
     school: "TalTech",
     category: "tehnoloogia",
-    symbol: "⌘",
     description:
       "See ühendab mehaanika, elektroonika ja programmeerimise. Õpid, kuidas masinad tajuvad ümbritsevat, liiguvad ja teevad koostööd — alates sensoritest kuni nutikate seadmeteni.",
     why: "Hea valik, kui tahad aru saada, kuidas asjad töötavad, ja sulle meeldib ühendada käeline tegutsemine tehnilise mõtlemisega.",
     future: "Edasi võib liikuda automaatika, robootika, tootearenduse, tööstustehnika või tehnoloogiaettevõtete suunas.",
-    tags: ["tehnoloogia", "inseneeria"],
   },
   {
     id: "psychology",
     title: "Psühholoogia",
     school: "Tartu Ülikool",
     category: "inimesed",
-    symbol: "◉",
     description:
       "Psühholoogia uurib, kuidas inimesed mõtlevad, tunnevad ja käituvad. Õpid teaduspõhiseid meetodeid, inimese arengu ja vaimse toimimise kohta ning seda, kuidas uurimistööd teha.",
     why: "Võib sobida, kui oled uudishimulik inimeste ja nende käitumise suhtes ning tahad kuulata, analüüsida ja küsimusi esitada. Eriala ei piirdu ainult teraapiaga.",
     future: "Võimalikud jätkusuunad on teadus, haridus, personalitöö, kasutajakogemuse uurimine ja täiendõppega nõustamine.",
-    tags: ["inimesed", "ühiskond", "psühholoogia"],
   },
   {
     id: "design",
     title: "Disain ja innovatsioon",
     school: "Eesti Kunstiakadeemia",
     category: "loovus",
-    symbol: "✳",
     description:
       "Disainis uurid inimeste vajadusi ja lood neile toimivaid lahendusi. Töö võib tähendada teenuse, toote, ruumi või digitaalse kasutajakogemuse kavandamist.",
     why: "Vali see suund, kui tahad loovust kasutada päris probleemide lahendamiseks. Hea disain ei ole ainult ilus — see on arusaadav, läbimõeldud ja inimestele kasulik.",
     future: "Edasi saad liikuda graafilise, teenuse-, toote- või digidisaini, loovettevõtluse ja kasutajakogemuse valdkonda.",
-    tags: ["loovus", "inimesed", "disain"],
   },
   {
     id: "medicine",
     title: "Arstiteadus",
     school: "Tartu Ülikool",
     category: "inimesed",
-    symbol: "+",
     description:
       "Arstiteaduses õpid inimkeha toimimist, haiguste ennetamist, diagnoosimist ja ravi. Õpingud on pikad ning ühendavad loodusteadused, kliinilise praktika ja inimestega töötamise.",
     why: "See võib olla sinu tee, kui sind huvitavad bioloogia ja meditsiin ning soovid teha vastutusrikast tööd inimeste tervise heaks. Arvesta, et õpingud nõuavad järjepidevust ja pühendumist.",
     future: "Pärast õpinguid jätkub tee erialase väljaõppega ning võimalusi on nii haiglates, tervishoius kui ka teaduses.",
-    tags: ["inimesed", "ühiskond", "tervishoid"],
   },
   {
     id: "law",
     title: "Õigusteadus",
     school: "Tartu Ülikool",
     category: "ühiskond",
-    symbol: "§",
     description:
       "Õigusteaduses õpid tundma õigussüsteemi, seaduste tõlgendamist ja õiguslike küsimuste lahendamist. Õpingutes on oluline täpne lugemine, argumenteerimine ja kirjalik eneseväljendus.",
     why: "See suund võib sobida, kui sind huvitavad ühiskonna toimimine, õiglus ja keeruliste probleemide analüüsimine.",
     future: "Võimalikud töösuunad on juristina avalikus või erasektoris, õigusnõustamine ja teadustöö. Ametialadel nagu advokaat kehtivad eraldi kvalifikatsiooninõuded.",
-    tags: ["ühiskond", "õigus"],
   },
   {
     id: "education",
     title: "Õpetajakoolitus",
     school: "Tallinna Ülikool",
     category: "inimesed",
-    symbol: "✎",
     description:
       "Õpetajakoolituses õpid, kuidas inimesed õpivad, kuidas teadmisi edasi anda ning kuidas luua toetav ja kaasav õpikeskkond.",
     why: "See võib sobida, kui sulle meeldib teistega töötada, selgitada keerulisi teemasid ja toetada inimeste arengut.",
     future: "Võimalikud suunad on õpetajatöö, haridusprojektid, õppenõustamine ja haridusvaldkonna arendamine. Õpetaja ametikohal võivad kehtida täiendavad kvalifikatsiooninõuded.",
-    tags: ["inimesed", "haridus"],
   },
   {
     id: "environment",
     title: "Keskkonnateadused",
     school: "Eesti Maaülikool",
     category: "loodus",
-    symbol: "⌁",
     description:
       "Keskkonnateadustes uurid looduskeskkonda, ökosüsteeme ja seda, kuidas inimtegevus neid mõjutab. Õppes kohtuvad loodusteadused, andmete kogumine ja kestlikud lahendused.",
     why: "See suund võib sobida, kui sind huvitavad loodus, kliima ja praktilised viisid keskkonnaprobleemide lahendamiseks.",
     future: "Võimalikud töösuunad on keskkonnakaitse, looduskaitse, keskkonnamõjude hindamine ja kestliku arengu projektid.",
-    tags: ["keskkond"],
   },
   {
     id: "communication",
     title: "Ajakirjandus ja kommunikatsioon",
     school: "Tartu Ülikool",
     category: "ühiskond",
-    symbol: "✳",
     description:
       "Ajakirjanduse ja kommunikatsiooni õppes arendad oskust infot kontrollida, lugusid jutustada ning eri sihtrühmadega selgelt suhelda.",
     why: "See võib sobida, kui sind huvitavad ühiskonnas toimuv, kirjutamine, meedia ja inimeste ühendamine olulise infoga.",
     future: "Võimalikud töösuunad on ajakirjandus, kommunikatsioon, sisuloome, suhtekorraldus ja meediaanalüüs.",
-    tags: ["ühiskond", "kommunikatsioon"],
   },
   {
     id: "data-science",
     title: "Andmeteadus",
     school: "Tartu Ülikool",
     category: "tehnoloogia",
-    symbol: "∑",
     description:
       "Andmeteaduses õpid koguma, korrastama ja analüüsima suuri andmekogumeid, et leida neist mustreid ja teha põhjendatud järeldusi. Õppes kasutatakse statistikat, programmeerimist ja andmete visualiseerimist ning tutvutakse masinõppe põhimõtetega. Tulemuste selgitamine arusaadavalt on sama tähtis kui tehniline analüüs.",
     why: "See suund võib sobida, kui sulle meeldivad matemaatika, arvutid ja päris küsimustele vastuste otsimine. Eelnev programmeerimiskogemus tuleb kasuks, kuid õpingutes saab oskusi sammhaaval arendada.",
     future: "Võimalikud töösuunad on andmeanalüüs, andmeteadus, ärianalüütika, masinõpe ja teadustöö.",
-    tags: ["tehnoloogia", "programmeerimine", "andmeteadus"],
   },
   {
     id: "architecture",
     title: "Arhitektuur",
     school: "Eesti Kunstiakadeemia",
     category: "loovus",
-    symbol: "⌂",
     description:
       "Arhitektuuris kavandad hooneid ja ruume, arvestades nii inimeste vajadusi, keskkonda kui ka tehnilisi piiranguid. Õpid ideid visanditest ja makettidest ruumiliste lahendusteni arendama ning tutvud ehituse, materjalide ja arhitektuuriajalooga. Õpingutes on tähtsal kohal projektid ja oma lahenduste esitlemine.",
     why: "See võib sobida, kui märkad ümbritsevat ruumi, naudid loovat probleemilahendust ning tahad ühendada kunsti ja tehnilise mõtlemise.",
     future: "Võimalikud suunad on arhitektuuri- ja ruumiplaneerimine, sisearhitektuur, linnaruumi arendamine ning ehitusprojektide koostöö.",
-    tags: ["loovus", "disain", "arhitektuur"],
   },
   {
     id: "veterinary",
     title: "Loomaarstiteadus",
     school: "Eesti Maaülikool",
     category: "inimesed",
-    symbol: "✚",
     description:
       "Loomaarstiteaduses õpid loomade organismi toimimist, haiguste ennetamist, diagnoosimist ja ravi. Õpingud ühendavad bioloogia ja meditsiini ning sisaldavad praktilist tööd loomadega. Eriala eeldab pikka ja järjepidevat õppimist ning valmisolekut võtta vastutus nii loomade heaolu kui ka nende omanike nõustamise eest.",
     why: "See suund võib sobida, kui sind huvitavad loomad ja loodusteadused ning oled valmis õppima nii teooriat kui ka praktilisi ravivõtteid.",
     future: "Võimalikud töökohad on loomakliinikutes, loomakasvatuses, toiduohutuses, veterinaarjärelevalves ja teaduses. Ametialal kehtivad erialased kvalifikatsiooninõuded.",
-    tags: ["inimesed", "tervishoid", "veterinaaria"],
   },
   {
     id: "social-work",
     title: "Sotsiaaltöö",
     school: "Tallinna Ülikool",
     category: "inimesed",
-    symbol: "◎",
     description:
       "Sotsiaaltöös õpid toetama inimesi ja peresid keerulistes olukordades ning mõistma, kuidas nende heaolu mõjutavad suhted, teenused ja ühiskondlikud olud. Õpingud käsitlevad nõustamist, sotsiaalpoliitikat, inimarengut ja eri tugisüsteeme. Oluline osa on praktilisel suhtlemisel ja eetiliste otsuste tegemisel.",
     why: "See võib sobida, kui soovid töötada inimestega, kuulata nende vajadusi ja aidata leida lahendusi, säilitades samal ajal professionaalsed piirid.",
     future: "Võimalikud töökohad on sotsiaalteenustes, kohalikes omavalitsustes, koolides, tervishoius ja vabaühendustes.",
-    tags: ["inimesed", "ühiskond", "sotsiaaltöö"],
   },
   {
     id: "tourism",
     title: "Turism ja hotellimajandus",
     school: "Tartu Ülikooli Pärnu kolledž",
     category: "ühiskond",
-    symbol: "⌖",
     description:
       "Turismi ja hotellimajanduse õppes saad teada, kuidas kujundatakse külastajatele häid reisielamusi ning juhitakse majutus- ja turismiteenuseid. Õpid tundma kliendikogemust, teenuste arendamist, turundust ja valdkonna majandust. Rahvusvaheline suhtlus, meeskonnatöö ja võõrkeeled on selles valdkonnas sageli igapäevased.",
     why: "See suund võib sobida, kui sind huvitavad reisimine, teenindus ja eri kultuuridest inimestega suhtlemine ning naudid mitmekesist tööpäeva.",
     future: "Võimalikud töösuunad on hotellide ja reisiettevõtete töö, turundus, sündmuste korraldamine ning sihtkohtade arendamine.",
-    tags: ["ühiskond", "ettevõtlus", "turism"],
   },
   {
     id: "business",
     title: "Majandus ja ettevõtlus",
     school: "TalTech",
     category: "ühiskond",
-    symbol: "↗",
     description:
       "Majanduse ja ettevõtluse õppes saad aru, kuidas ettevõtted, turud ja ühiskond toimivad. Käsitled juhtimist, rahandust, ettevõtlust ja otsuste tegemist päris olukordades.",
     why: "Sobib, kui sind huvitab, miks mõned ideed kasvavad ettevõteteks ning kuidas ressursse ja inimesi targalt juhtida. Kasuks tuleb huvi nii numbrite kui ka inimeste vastu.",
     future: "Võimalikud suunad on ettevõtlus, turundus, finants, projektijuhtimine, analüütika või oma ettevõtte loomine.",
-    tags: ["ühiskond", "loovus", "ettevõtlus"],
   },
 ];
 
@@ -277,7 +247,6 @@ const authEmail = document.querySelector("#auth-email");
 const authPassword = document.querySelector("#auth-password");
 const authError = document.querySelector("#auth-error");
 const authToggle = document.querySelector("#auth-toggle");
-const accountStatus = document.querySelector("#account-status");
 const loginOpen = document.querySelector("#login-open");
 const logoutButton = document.querySelector("#logout-button");
 const savedSection = document.querySelector("#saved-section");
@@ -315,21 +284,14 @@ function requireSupabaseClient() {
 }
 
 function renderCards(filter = "all") {
-  const visibleStudies = studies.filter((study) => filter === "all" || study.tags.includes(filter));
+  const visibleStudies = studies.filter((study) => filter === "all" || study.category === filter);
   cardsContainer.innerHTML = visibleStudies
     .map(
       (study) => `
         <article class="study-card">
           <button class="study-open" type="button" data-study="${study.id}" aria-label="Loe erialast ${study.title}">
-            <span class="card-topline">
-              <span class="card-index">SUUND / ${String(studies.indexOf(study) + 1).padStart(2, "0")}</span>
-              <span class="card-category">${study.category}</span>
-            </span>
-            <span class="card-symbol" aria-hidden="true">${study.symbol}</span>
             <h3>${study.title}</h3>
             <span class="card-school">${study.school}</span>
-            <span class="card-description">${study.description}</span>
-            <span class="card-more">AVASTA SUUNDA ↗</span>
           </button>
           <button class="save-choice" type="button" data-save="${study.id}" aria-pressed="${savedChoices.has(study.id)}" aria-label="${savedChoices.has(study.id) ? "Eemalda salvestatud valik" : "Salvesta erialavalik"}">${savedChoices.has(study.id) ? "♥" : "♡"}</button>
         </article>
@@ -358,7 +320,6 @@ function openStudy(studyId) {
 
   studyDialogContent.replaceChildren();
   studyDialogContent.append(
-    createTextElement("p", "dialog-kicker", `SUUND / ${study.category} / ${study.school}`),
     createTextElement("h2", "dialog-title", study.title),
     createTextElement("p", "dialog-school", study.school),
     createTextElement("p", "dialog-description", study.description),
@@ -398,7 +359,6 @@ function renderSavedChoices() {
   savedSection.hidden = !currentUser;
   loginOpen.hidden = Boolean(currentUser);
   logoutButton.hidden = !currentUser;
-  accountStatus.textContent = currentUser ? currentUser.email : "Külastajana";
   universitySearch.disabled = !savedChoices.size;
   savedList.replaceChildren();
 
@@ -504,11 +464,10 @@ async function toggleChoice(studyId) {
 function showAuthDialog(mode) {
   authMode = mode;
   const isRegister = authMode === "register";
-  document.querySelector("#auth-kicker").textContent = isRegister ? "SINU VALIKUD, SINU KONTOL" : "TERE TULEMAST TAGASI";
-  document.querySelector("#auth-title").textContent = isRegister ? "Jäta oma valikud meelde." : "Jätka sealt, kus pooleli jäid.";
+  document.querySelector("#auth-title").textContent = isRegister ? "Loo konto" : "Logi sisse";
   document.querySelector("#auth-intro").textContent = isRegister
-    ? "Loo konto, et saaksid oma erialavalikud siia salvestada."
-    : "Logi sisse, et näha oma salvestatud erialavalikuid.";
+    ? "Salvesta erialavalikud ja leia sobivaid ülikoole."
+    : "Vaata ja halda salvestatud erialavalikuid.";
   document.querySelector("#auth-submit").textContent = isRegister ? "Loo konto" : "Logi sisse";
   authToggle.textContent = isRegister ? "Sul on juba konto? Logi sisse" : "Uus siin? Loo konto";
   authPassword.autocomplete = isRegister ? "new-password" : "current-password";
@@ -529,16 +488,11 @@ async function renderUniversityResults(universities) {
       createTextElement("p", "", `${university.name}${location ? ` · ${location}` : ""}`),
       createTextElement("p", "", university.why),
     );
-    if (Array.isArray(university.matchedChoices) && university.matchedChoices.length) {
-      card.append(
-        createTextElement("p", "university-match", `Seotud eriala: ${university.matchedChoices.join(", ")}`),
-      );
-    }
     if (university.website) {
       try {
         const website = new URL(university.website);
         if (website.protocol === "https:") {
-          const link = createTextElement("a", "", "KOOLI VEEBILEHT ↗");
+          const link = createTextElement("a", "", "Kooli veebileht");
           link.href = website.href;
           link.target = "_blank";
           link.rel = "noopener noreferrer";
@@ -738,18 +692,12 @@ universitySearch.addEventListener("click", async () => {
   try {
     const universities = await getUniversityRecommendations();
     await renderUniversityResults(universities);
-    universityNote.replaceChildren(
-      createTextElement(
-        "span",
-        "",
-        "Koolide nimed, riigid ja veebidomeenid pärinevad Hipo avalikust andmestikust. Erialade sobivused on teemade järgi koostatud soovitused.",
-      ),
-    );
+    universityNote.replaceChildren(createTextElement("span", "", "Andmeallikas: "));
     const source = createTextElement("a", "", "Hipo andmestik");
     source.href = "https://github.com/Hipo/university-domains-list";
     source.target = "_blank";
     source.rel = "noopener noreferrer";
-    universityNote.append(document.createTextNode(" Allikas: "), source);
+    universityNote.append(source);
     universityNote.hidden = false;
     showUniversityMessage(
       universities.length ? "" : "API ei leidnud nendele valikutele vastavaid ülikoole.",

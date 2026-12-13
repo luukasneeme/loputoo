@@ -8,31 +8,21 @@
       content="Leia endale sobiv järgmine samm pärast gümnaasiumi: tutvu erialade, õppimisvõimaluste ja teiste radadega."
     />
     <title>Mis järgmiseks? — järgmine samm pärast gümnaasiumi</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css?v=20261213-6" />
+    <link rel="stylesheet" href="styles.css?v=20261213-7" />
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" defer></script>
     <script src="supabase-config.js?v=20261213-5" defer></script>
-    <script src="app.js?v=20261213-6" defer></script>
+    <script src="app.js?v=20261213-7" defer></script>
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="#" aria-label="Mis järgmiseks? Avaleht">
-        <span class="brand-mark" aria-hidden="true">→</span>
-        <span>MIS<br />JÄRGMISEKS?</span>
-      </a>
+      <a class="brand" href="#">Mis järgmiseks?</a>
       <nav class="main-nav" aria-label="Põhinavigatsioon">
-        <a href="#valikud">Võimalused</a>
-        <a href="#rajad">Ka muud rajad</a>
+        <a href="#valikud">Erialad</a>
+        <a href="#rajad">Muud võimalused</a>
       </nav>
       <div class="account-actions">
-        <span id="account-status">Külastajana</span>
-        <button class="nav-cta" id="login-open" type="button">Logi sisse <span aria-hidden="true">↗</span></button>
+        <button class="nav-cta" id="login-open" type="button">Logi sisse</button>
         <button class="nav-cta" id="logout-button" type="button" hidden>Logi välja</button>
       </div>
     </header>
@@ -40,76 +30,47 @@
     <main>
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="eyebrow hero-label"><span>TEEJUHT / 2026</span><span>EESTI</span></p>
-          <h1 id="hero-title">Mida teha pärast <span>gümnaasiumit</span></h1>
-          <p class="hero-intro">Neli rada pärast kooli. Vali üks, vaata ringi ja jäta endale ruumi mõelda.</p>
+          <h1 id="hero-title">Mida teha pärast gümnaasiumit?</h1>
         </div>
         <nav class="choice-grid" aria-label="Vali järgmine samm">
           <a class="choice-tile" href="#valikud">
-            <span class="choice-number">01</span><strong>Ülikool</strong><span class="choice-arrow" aria-hidden="true">↘</span>
+            <strong>Ülikool</strong>
           </a>
           <a class="choice-tile" href="#path-vocational" data-open-path="path-vocational">
-            <span class="choice-number">02</span><strong>Kutseõpe</strong><span class="choice-arrow" aria-hidden="true">↘</span>
+            <strong>Kutseõpe</strong>
           </a>
           <a class="choice-tile" href="#path-gap-year" data-open-path="path-gap-year">
-            <span class="choice-number">03</span><strong>Vaheaasta</strong><span class="choice-arrow" aria-hidden="true">↘</span>
+            <strong>Vaheaasta</strong>
           </a>
           <a class="choice-tile" href="#path-work" data-open-path="path-work">
-            <span class="choice-number">04</span><strong>Tööle minek</strong><span class="choice-arrow" aria-hidden="true">↘</span>
+            <strong>Tööle minek</strong>
           </a>
         </nav>
-        <div class="hero-footnote"><span>JÄRGMINE PEATÜKK</span><span>01 — 04</span></div>
       </section>
 
-      <section class="options-section section-wrap" id="valikud">
+      <section class="options-section" id="valikud">
         <div class="section-heading">
-          <div>
-            <p class="eyebrow">01 / ALUSTA OMA HUVIDEST</p>
-            <h2>Mis sind<br /><span>käivitab?</span></h2>
-          </div>
-          <p class="section-intro">
-            Vali teema, mis sind kõnetab, või sirvi kõike. Klõpsa erialal, et näha, mida seal
-            päriselt õpitakse ja kuhu see võib viia.
-          </p>
+          <h2>Leia sobiv eriala</h2>
+          <p class="section-intro">Filtreeri valdkonna järgi või ava eriala, et tutvuda õpingute ja võimalike töödega.</p>
         </div>
 
         <div class="filter-row" role="group" aria-label="Filtreeri erialasid huvi järgi">
-          <button class="filter-chip is-active" data-filter="all" type="button" aria-pressed="true">Kõik suunad <span>15</span></button>
+          <button class="filter-chip is-active" data-filter="all" type="button" aria-pressed="true">Kõik</button>
           <button class="filter-chip" data-filter="tehnoloogia" type="button" aria-pressed="false">Tehnoloogia</button>
           <button class="filter-chip" data-filter="inimesed" type="button" aria-pressed="false">Inimesed</button>
           <button class="filter-chip" data-filter="loovus" type="button" aria-pressed="false">Loovus</button>
           <button class="filter-chip" data-filter="ühiskond" type="button" aria-pressed="false">Ühiskond</button>
-          <button class="filter-chip" data-filter="programmeerimine" type="button" aria-pressed="false">Programmeerimine</button>
-          <button class="filter-chip" data-filter="inseneeria" type="button" aria-pressed="false">Inseneeria</button>
-          <button class="filter-chip" data-filter="psühholoogia" type="button" aria-pressed="false">Psühholoogia</button>
-          <button class="filter-chip" data-filter="disain" type="button" aria-pressed="false">Disain</button>
-          <button class="filter-chip" data-filter="tervishoid" type="button" aria-pressed="false">Tervishoid</button>
-          <button class="filter-chip" data-filter="ettevõtlus" type="button" aria-pressed="false">Ettevõtlus</button>
-          <button class="filter-chip" data-filter="õigus" type="button" aria-pressed="false">Õigus</button>
-          <button class="filter-chip" data-filter="haridus" type="button" aria-pressed="false">Haridus</button>
-          <button class="filter-chip" data-filter="keskkond" type="button" aria-pressed="false">Keskkond</button>
-          <button class="filter-chip" data-filter="kommunikatsioon" type="button" aria-pressed="false">Kommunikatsioon</button>
-          <button class="filter-chip" data-filter="andmeteadus" type="button" aria-pressed="false">Andmeteadus</button>
-          <button class="filter-chip" data-filter="arhitektuur" type="button" aria-pressed="false">Arhitektuur</button>
-          <button class="filter-chip" data-filter="veterinaaria" type="button" aria-pressed="false">Veterinaaria</button>
-          <button class="filter-chip" data-filter="sotsiaaltöö" type="button" aria-pressed="false">Sotsiaaltöö</button>
-          <button class="filter-chip" data-filter="turism" type="button" aria-pressed="false">Turism</button>
+          <button class="filter-chip" data-filter="loodus" type="button" aria-pressed="false">Loodus</button>
         </div>
 
         <div class="cards-grid" id="study-cards" aria-live="polite"></div>
         <p class="disclaimer">
-          Erialade ja õppeasutuste nimed on suuna leidmiseks — õppekavad ning vastuvõtutingimused
-          võivad muutuda. Kontrolli alati infot kooli kodulehelt.
+          Õppekavad ja vastuvõtutingimused võivad muutuda. Kontrolli infot kooli kodulehelt.
         </p>
         <section class="saved-section" id="saved-section" aria-labelledby="saved-title" hidden>
           <div class="saved-heading">
-            <div>
-              <p class="eyebrow">03 / SINU ISIKLIK NIMEKIRI</p>
-              <h3 id="saved-title">Salvestatud valikud<span>.</span></h3>
-            </div>
-            <button class="university-button" id="university-search" type="button" disabled>
-              Leia sobivaid ülikoole <span aria-hidden="true">↗</span>
-            </button>
+            <h3 id="saved-title">Salvestatud valikud</h3>
+            <button class="university-button" id="university-search" type="button" disabled>Leia ülikoole</button>
           </div>
           <div class="saved-list" id="saved-list"></div>
           <p class="university-message" id="university-message" role="status" hidden></p>
@@ -120,19 +81,11 @@
 
       <section class="other-paths" id="rajad">
         <div class="other-paths-inner">
-          <div>
-            <p class="eyebrow"><span class="eyebrow-number">02</span> ÜLIKOOL POLE AINUS VÕIMALUS</p>
-            <h2>Su plaan võib<br />olla <span>teistsugune.</span></h2>
-            <p class="other-intro">
-              Vaheaasta ei ole mahajäämine. Praktiline õpe ei ole varuvariant. Oluline on leida
-              järgmine samm, mis sobib just sinu elu ja tempoga.
-            </p>
-          </div>
+          <h2>Muud võimalused</h2>
           <div class="path-list">
             <details class="path-item" id="path-vocational">
               <summary>
-                <div class="path-copy"><h3>Kutseõpe</h3><span>Praktiline oskus ja selge amet.</span></div>
-                <span class="path-arrow" aria-hidden="true">↗</span>
+                <h3>Kutseõpe</h3>
               </summary>
               <ol class="path-details">
                 <li><strong>Saad konkreetse ameti</strong> – õpid selgeks eriala, millega saad tulevikus tööle minna, näiteks IT, elektrik, mehhatroonik, kokk või raamatupidaja.</li>
@@ -146,8 +99,7 @@
             </details>
             <details class="path-item" id="path-gap-year">
               <summary>
-                <div class="path-copy"><h3>Vaheaasta</h3><span>Aeg proovida, puhata ja suunda leida.</span></div>
-                <span class="path-arrow" aria-hidden="true">↗</span>
+                <h3>Vaheaasta</h3>
               </summary>
               <ol class="path-details">
                 <li><strong>Aega enda leidmiseks</strong> – saad rahulikult mõelda, millist eriala või ametit soovid tulevikus õppida.</li>
@@ -161,8 +113,7 @@
             </details>
             <details class="path-item" id="path-work">
               <summary>
-                <div class="path-copy"><h3>Tööle minek</h3><span>Esimene kogemus päris tööelust.</span></div>
-                <span class="path-arrow" aria-hidden="true">↗</span>
+                <h3>Tööle minek</h3>
               </summary>
               <ol class="path-details">
                 <li><strong>Raha teenimine</strong> – saad ise raha teenida ja koguda seda näiteks auto, elukoha, reisimise või tulevaste õpingute jaoks.</li>
@@ -177,18 +128,7 @@
         </div>
       </section>
 
-      <section class="closing-note">
-        <p class="eyebrow">POLE VAJA KÕIKE KOHE TEADA</p>
-        <p class="closing-line">Üks samm korraga<span>.</span></p>
-        <a href="#valikud" class="text-link">Vaata erialasid <span aria-hidden="true">↑</span></a>
-      </section>
     </main>
-
-    <footer class="footer">
-      <a class="brand brand-footer" href="#"><span class="brand-mark" aria-hidden="true">→</span><span>MIS<br />JÄRGMISEKS?</span></a>
-      <p>Väike teejuht suurte valikute vahel.</p>
-      <span class="footer-year">EST. 2026</span>
-    </footer>
 
     <dialog class="study-dialog" id="study-dialog" aria-labelledby="dialog-title">
       <button class="dialog-close" type="button" aria-label="Sulge eriala info">×</button>
@@ -198,14 +138,13 @@
     <dialog class="auth-dialog" id="auth-dialog" aria-labelledby="auth-title">
       <button class="dialog-close" id="auth-close" type="button" aria-label="Sulge sisselogimine">×</button>
       <div class="auth-content">
-        <p class="dialog-kicker" id="auth-kicker">SINU VALIKUD, SINU KONTOL</p>
-        <h2 class="dialog-title" id="auth-title">Jäta oma valikud meelde.</h2>
-        <p class="auth-intro" id="auth-intro">Loo konto, et saaksid oma erialavalikud siia salvestada.</p>
+        <h2 class="dialog-title" id="auth-title">Loo konto</h2>
+        <p class="auth-intro" id="auth-intro">Salvesta erialavalikud ja leia sobivaid ülikoole.</p>
         <form id="auth-form">
           <label for="auth-email">E-post</label>
-          <input class="form-control" id="auth-email" name="email" type="email" autocomplete="email" required maxlength="254" />
+          <input id="auth-email" name="email" type="email" autocomplete="email" required maxlength="254" />
           <label for="auth-password">Parool</label>
-          <input class="form-control" id="auth-password" name="password" type="password" autocomplete="new-password" required minlength="10" maxlength="1024" />
+          <input id="auth-password" name="password" type="password" autocomplete="new-password" required minlength="10" maxlength="1024" />
           <p class="auth-error" id="auth-error" role="alert" hidden></p>
           <button class="university-button auth-submit" id="auth-submit" type="submit">Loo konto</button>
         </form>
