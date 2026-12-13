@@ -458,7 +458,8 @@ summary:focus-visible {
 }
 
 .study-dialog,
-.auth-dialog {
+.auth-dialog,
+.vocational-dialog {
   position: fixed;
   width: min(620px, calc(100% - 32px));
   max-width: none;
@@ -471,8 +472,21 @@ summary:focus-visible {
 }
 
 .study-dialog::backdrop,
-.auth-dialog::backdrop {
+.auth-dialog::backdrop,
+.vocational-dialog::backdrop {
   background: rgba(15, 25, 21, 0.55);
+}
+
+.vocational-dialog {
+  width: min(440px, calc(100% - 32px));
+  padding: 46px 12px 12px;
+}
+
+.vocational-dialog img {
+  display: block;
+  width: 100%;
+  max-height: min(72vh, 500px);
+  object-fit: contain;
 }
 
 .dialog-content,

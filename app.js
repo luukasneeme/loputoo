@@ -241,6 +241,8 @@ const filterButtons = document.querySelectorAll(".filter-chip");
 const studyDialog = document.querySelector("#study-dialog");
 const studyDialogContent = studyDialog.querySelector(".dialog-content");
 const studyDialogClose = studyDialog.querySelector(".dialog-close");
+const vocationalDialog = document.querySelector("#vocational-dialog");
+const vocationalDialogClose = document.querySelector("#vocational-dialog-close");
 const authDialog = document.querySelector("#auth-dialog");
 const authForm = document.querySelector("#auth-form");
 const authEmail = document.querySelector("#auth-email");
@@ -267,6 +269,7 @@ let currentUser = null;
 let savedChoices = new Set();
 let authMode = "register";
 let pendingSaveId = null;
+let vocationalDialogTimer;
 
 const knownStudyIds = new Set(studies.map((study) => study.id));
 const HIPO_DATA_URL =
@@ -600,6 +603,13 @@ document.querySelectorAll("[data-open-path]").forEach((link) => {
   link.addEventListener("click", () => {
     const target = document.getElementById(link.dataset.openPath);
     if (target instanceof HTMLDetailsElement) target.open = true;
+    if (link.dataset.openPath === "path-vocational") {
+      if (vocationalDialogTimer) window.clearTimeout(vocationalDialogTimer);
+      if (!vocationalDialog.open) vocationalDialog.showModal();
+      vocationalDialogTimer = window.setTimeout(() => {
+        if (vocationalDialog.open) vocationalDialog.close();
+      }, 3000);
+    }
   });
 });
 
@@ -611,6 +621,19 @@ studyDialogContent.addEventListener("click", (event) => {
 studyDialogClose.addEventListener("click", () => studyDialog.close());
 studyDialog.addEventListener("click", (event) => {
   if (event.target === studyDialog) studyDialog.close();
+});
+
+function closeVocationalDialog() {
+  if (vocationalDialogTimer) window.clearTimeout(vocationalDialogTimer);
+  if (vocationalDialog.open) vocationalDialog.close();
+}
+
+vocationalDialogClose.addEventListener("click", closeVocationalDialog);
+vocationalDialog.addEventListener("click", (event) => {
+  if (event.target === vocationalDialog) closeVocationalDialog();
+});
+vocationalDialog.addEventListener("close", () => {
+  if (vocationalDialogTimer) window.clearTimeout(vocationalDialogTimer);
 });
 
 document.querySelector("#auth-close").addEventListener("click", () => authDialog.close());
